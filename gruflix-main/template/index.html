@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grufix - Inicial</title>
+<meta name="description" content="Celular, computador, impressora e rede com técnico até você. Diagnóstico na sua frente, em Guarulhos, Zona Norte e Zona Leste.">
+<meta property="og:image" content="celular_grufix_04.jpeg">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="./upload/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#0d0d0d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800;900&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#92f52b;--ink:#0d0d0d;--paper:#f4f6ef;--ink2:#181818;--line:#2b2b2b;--txt:#f4f6ef;--mut:rgba(244,246,239,.72);--r:22px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:'Figtree',sans-serif;background:var(--ink);color:var(--txt);line-height:1.6;overflow-x:hidden}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--g);outline-offset:3px}
+.wrap{width:min(1180px,92%);margin:0 auto}
+h1,h2,h3,.disp{font-family:'Unbounded',sans-serif;line-height:1.02;letter-spacing:-.03em}
+h2{font-size:clamp(1.75rem,5vw,3.8rem);font-weight:800;overflow-wrap:break-word}
+.btn{text-align:center;justify-content:center;display:inline-flex;align-items:center;gap:.6rem;padding:1rem 1.7rem;border-radius:999px;font-weight:700;font-size:1rem;transition:transform .2s,background .2s,box-shadow .2s}
+.btn-g{background:var(--g);color:#0d0d0d}.btn-g:hover{transform:translateY(-2px);background:#fff}
+.btn-o{border:2px solid var(--txt)}.btn-o:hover{background:var(--txt);color:#000}
+
+/* logo */
+.logo{display:inline-flex;align-items:center;gap:.7rem}
+.logo svg{width:44px;height:44px;flex:none}
+.logo b{font-family:'Unbounded',sans-serif;font-weight:900;font-size:1.55rem;letter-spacing:-.04em;color:#fff}
+.logo b i{font-style:normal;color:var(--g)}
+
+/* header */
+header{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(13,13,13,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);animation:navDrop .75s cubic-bezier(.16,1,.3,1) both}
+@keyframes navDrop{from{opacity:0;transform:translateY(-100%)}to{opacity:1;transform:translateY(0)}}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+nav{display:flex;align-items:center;gap:2rem;font-weight:500}
+nav a:not(.btn):hover{color:var(--g)}
+nav .btn{padding:.7rem 1.3rem;font-size:.92rem}
+#tg{display:none;background:none;border:0;color:var(--g);cursor:pointer}
+
+/* hero */
+.hero{min-height:100svh;padding:120px 0 70px;position:relative;overflow:hidden;display:flex;align-items:center;background:radial-gradient(60% 70% at 85% 15%,rgba(146,245,43,.2),transparent 60%),var(--ink)}
+.ring{position:absolute;right:-14vw;top:50%;width:min(980px,95vw);aspect-ratio:1;translate:0 -50%;opacity:.16;animation:ringIntro 1.4s cubic-bezier(.16,1,.3,1) both,spin 60s linear 1.2s infinite}
+@keyframes ringIntro{from{opacity:0;transform:scale(.82) rotate(-35deg)}to{opacity:.16;transform:scale(1) rotate(0deg)}}
+@keyframes spin{to{rotate:360deg}}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:3rem;align-items:center}
+.hero .logo svg{width:92px;height:92px}.hero .logo b{font-size:clamp(2.6rem,7vw,5rem)}
+.hero h1{font-size:clamp(1.9rem,4.4vw,3.5rem);font-weight:800;margin:2rem 0 1.2rem;max-width:15ch}
+.hero p{color:var(--mut);font-size:1.15rem;max-width:46ch;margin-bottom:2rem}
+.cta{display:flex;flex-wrap:wrap;gap:1rem}
+.shot{position:relative;justify-self:center;width:min(100%,400px)}
+.shot img{border-radius:var(--r);border:1px solid var(--line);box-shadow:0 0 0 10px #0d0d0d,0 0 0 11px var(--g)}
+.shot img{aspect-ratio:3/4;height:auto}
+.shot img+img{position:absolute;aspect-ratio:899/1599;width:44%;right:-8%;bottom:-8%;box-shadow:0 20px 50px #000;border:3px solid var(--g)}
+
+/* Abertura profissional do Hero */
+@keyframes heroUp{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:translateY(0)}}
+@keyframes heroPhoto{from{opacity:0;transform:translateY(42px) scale(.95)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes heroBadge{from{opacity:0;transform:translate(24px,24px) scale(.9)}to{opacity:1;transform:translate(0,0) scale(1)}}
+.hero .logo{animation:heroUp .8s cubic-bezier(.16,1,.3,1) .12s both}
+.hero h1{animation:heroUp .85s cubic-bezier(.16,1,.3,1) .24s both}
+.hero p{animation:heroUp .85s cubic-bezier(.16,1,.3,1) .36s both}
+.hero .cta{animation:heroUp .85s cubic-bezier(.16,1,.3,1) .48s both}
+.hero .shot>img:first-child{animation:heroPhoto 1s cubic-bezier(.16,1,.3,1) .3s both}
+.hero .shot>img+img{animation:heroBadge .95s cubic-bezier(.16,1,.3,1) .55s both}
+
+/* faixa verde */
+.strip{background:var(--g);color:#0d0d0d;overflow:hidden;white-space:nowrap;padding:1rem 0;animation:heroUp .8s cubic-bezier(.16,1,.3,1) .6s both}
+.strip div{display:inline-flex;gap:3rem;animation:mq 28s linear infinite;font-family:'Unbounded',sans-serif;font-weight:800;font-size:1.15rem}
+.strip span{display:inline-flex;align-items:center;gap:3rem}
+.strip span::after{content:"";width:14px;height:14px;background:#0d0d0d;rotate:45deg}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+section{padding:110px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:2rem;flex-wrap:wrap;margin-bottom:3.5rem}
+.head p{color:var(--mut);max-width:40ch}
+
+/* serviços */
+.svc{display:grid;grid-template-columns:minmax(0,1fr);gap:3rem;align-items:start}
+.posters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem}
+.posters figure{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:var(--ink2);aspect-ratio:1080/1440}
+.posters figure:nth-child(2){margin-top:3rem}
+.posters img{width:100%;height:auto;transition:transform .5s}
+.posters figure:hover img{transform:scale(1.03)}
+.list{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));column-gap:3rem}
+.list div{border-top:1px solid var(--line);padding:1.4rem 0;border-bottom:1px solid var(--line);transition:padding .25s,background .25s}
+.list div:hover{padding-left:1rem;background:rgba(146,245,43,.08)}
+.list h3{font-size:1.2rem;font-weight:600;margin-bottom:.3rem}
+.list p{color:var(--mut)}
+
+/* seção verde: processo */
+.green{background:var(--ink);color:var(--paper)}
+.green h2{max-width:14ch}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:3.5rem;counter-reset:s}
+.steps div{background:var(--ink2);border:1px solid var(--line);color:var(--txt);border-radius:var(--r);padding:2.2rem;counter-increment:s;transition:transform .3s ease,border-color .3s ease}
+.steps div:hover{transform:translateY(-4px);border-color:var(--g)}
+.steps div::before{content:counter(s);display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--g);color:#0d0d0d;font-family:'Unbounded';font-weight:800;margin-bottom:1.4rem}
+.steps h3{font-size:1.3rem;margin-bottom:.6rem}
+.steps p{color:var(--mut)}
+
+/* trabalho: vídeo em destaque */
+.showcase{overflow:hidden}
+.work{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);grid-template-areas:"vid head" "vid more";column-gap:clamp(2rem,7vw,6rem);align-content:center}
+.whead{grid-area:head;align-self:end}
+.whead p{color:var(--mut);font-size:1.1rem;margin:1.2rem 0 2rem;max-width:44ch}
+.vid{grid-area:vid;position:relative;width:100%;max-width:420px;justify-self:center}
+.vid video{position:relative;width:100%;height:auto;aspect-ratio:478/850;display:block;border-radius:var(--r);border:6px solid #0d0d0d;background:#000;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.wmore{grid-area:more;align-self:start}
+.pts{list-style:none;display:grid;gap:.8rem;margin:0 0 2rem;padding:0;font-size:1.1rem;font-weight:500}
+.pts li{position:relative;padding-left:1.7rem}
+.pts li::before{content:"";position:absolute;left:.1rem;top:.6em;width:.7rem;height:.7rem;background:var(--ink);rotate:45deg}
+.zoom{transform:scale(1.3);transform-origin:50% 88%}
+.mini{display:flex;align-items:center;gap:1.2rem;margin-bottom:2rem}
+.mini img{width:110px;height:auto;aspect-ratio:899/1599;border-radius:14px;border:2px solid var(--g);flex:none}
+.mini figcaption{color:var(--mut);max-width:28ch}
+
+/* área */
+.area{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(2rem,6vw,5rem);align-items:center}
+.area img{width:100%;max-width:430px;height:auto;aspect-ratio:1080/1440;justify-self:center;border-radius:var(--r)}
+.area h2{margin-bottom:1.4rem}
+.area p{color:var(--mut);font-size:1.1rem;margin-bottom:1.6rem;max-width:48ch}
+
+/* seção clara */
+.light{background:var(--paper);color:var(--ink);--ink2:#fff;--line:#d5dacb;--mut:rgba(13,13,13,.72)}
+.light .btn-g{background:var(--ink);color:var(--paper)}.light .btn-g:hover{background:var(--g);color:var(--ink)}
+.light .list div:hover{background:rgba(13,13,13,.05)}
+.light .mini img{border-color:var(--ink)}
+.light :focus-visible{outline-color:var(--ink)}
+
+/* galeria */
+.gal{margin-top:6rem}
+.gal h3{font-size:clamp(1.4rem,3vw,2rem);font-weight:800;margin-bottom:2rem}
+.mas{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1.2rem}
+.mas figure{grid-column:span 2}
+.mas .ph{border-radius:var(--r);overflow:hidden;aspect-ratio:3/4;background:#000;border:1px solid var(--line);border-bottom:4px solid var(--g)}
+.mas img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.mas figure:hover .ph img:not(.zoom){transform:scale(1.04)}
+.mas figcaption{display:grid;gap:.15rem;padding:.9rem .2rem 0;font-size:.92rem;color:var(--mut)}
+.mas figcaption b{position:relative;padding-left:1.3rem;font-size:1rem;color:var(--ink)}
+.mas figcaption b::before{content:"";position:absolute;left:.1rem;top:.5em;width:.6rem;height:.6rem;background:var(--ink);rotate:45deg}
+#contato{background:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:.6rem;margin:0 0 2rem;padding:0;list-style:none}
+.chips li{padding:.55rem 1.1rem;border:1px solid var(--line);border-radius:999px;background:var(--ink2);font-weight:500}
+.chips li:first-child{background:var(--g);border-color:var(--g);color:var(--ink);font-weight:700}
+.area .chips-t{color:var(--txt);margin-bottom:.9rem;font-size:1rem;font-family:'Unbounded',sans-serif;font-weight:600;font-size:1rem;margin-bottom:.9rem}
+.cposter{width:100%;max-width:340px;height:auto;aspect-ratio:1080/1440;border-radius:var(--r);margin-top:2rem;display:block}
+.facts{display:grid;gap:.8rem;margin-bottom:2rem}
+.facts li{list-style:none;padding:.9rem 1.2rem;border-left:4px solid var(--g);background:var(--ink2)}
+
+/* sobre */
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4rem;align-items:center}
+.about img{border-radius:var(--r);width:100%;aspect-ratio:4/5;object-fit:cover;}
+.about p{color:var(--mut);margin-top:1.1rem;font-size:1.08rem;max-width:54ch}
+.about p strong{color:var(--ink)}
+.about blockquote{margin-top:1.8rem;padding-left:1.3rem;border-left:4px solid var(--ink);font-size:1.15rem;font-weight:500}
+
+/* contato */
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4rem;align-items:start}
+form{display:grid;gap:1rem}
+input,select,textarea{width:100%;padding:1.05rem 1.3rem;border-radius:16px;border:1px solid var(--line);background:var(--ink2);color:#fff;font:inherit;transition:border-color .25s}
+input:focus,select:focus,textarea:focus{border-color:var(--g);outline:none}
+textarea{min-height:130px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+form .btn{justify-content:center;font-size:1.05rem;border:0;cursor:pointer}
+
+footer{border-top:1px solid var(--line);padding:70px 0 30px;background:#0d0d0d}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2.5rem;margin-bottom:3rem}
+footer h4{font-family:'Unbounded';font-size:.9rem;margin-bottom:1rem}
+footer li{list-style:none;margin-bottom:.55rem;color:var(--mut)}
+footer li a:hover{color:var(--g)}
+footer p{color:var(--mut);margin-top:1rem;max-width:34ch}
+.cp{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding-top:1.5rem;border-top:1px solid var(--line);color:rgba(244,246,239,.62);font-size:.88rem}
+.cp a:hover{color:var(--g)}
+.wa{position:fixed;right:22px;bottom:22px;z-index:60;width:60px;height:60px;border-radius:50%;background:var(--g);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.6);transition:transform .2s;animation:waPop .6s cubic-bezier(.34,1.56,.64,1) .9s both}
+@keyframes waPop{from{opacity:0;transform:scale(0)}to{opacity:1;transform:scale(1)}}
+.wa:hover{transform:scale(1.08)}
+
+@media(max-width:900px){.mas{grid-template-columns:repeat(2,minmax(0,1fr))}.mas figure{grid-column:span 1}}
+@media(max-width:700px){.posters{grid-template-columns:minmax(0,1fr);max-width:420px;margin:0 auto}.posters figure:nth-child(2){margin-top:0}}
+@media(max-width:900px){
+ #tg{display:block}
+ nav{position:fixed;top:76px;left:0;right:0;flex-direction:column;align-items:flex-start;gap:1.2rem;padding:1.8rem 4%;background:#0d0d0d;border-bottom:3px solid var(--g);translate:0 -130%;transition:translate .35s}
+ nav.on{translate:0 0}
+ .hero{padding-top:104px}
+ .hero .wrap,.area,.about,.contact{grid-template-columns:minmax(0,1fr);gap:2.5rem}
+ .steps{grid-template-columns:minmax(0,1fr)}
+ .work{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "vid" "more";row-gap:2.5rem}
+ .vid{max-width:380px}
+ .posters figure:nth-child(2){margin-top:0}
+ section{padding:80px 0}
+ .shot{margin-bottom:2rem}
+ .area img{max-width:380px}
+}
+@media(max-width:620px){.shot img+img{right:-3%}.cta .btn,.area .btn,.wmore .btn{width:100%}}
+@media(max-width:480px){.mas{grid-template-columns:minmax(0,1fr);max-width:380px;margin:0 auto}.mas figure{grid-column:span 1}}
+@media(max-width:520px){.row{grid-template-columns:minmax(0,1fr)}.posters{grid-template-columns:minmax(0,1fr)}.posters figure:nth-child(2){margin-top:0}.hero .logo svg{width:64px;height:64px}.mini img{width:92px}}
+
+/* entrada dos componentes ao rolar a página */
+.rv{opacity:0;transform:translateY(32px);transition:opacity .75s cubic-bezier(.16,1,.3,1),transform .75s cubic-bezier(.16,1,.3,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:translateY(0)}
+@media(prefers-reduced-motion:reduce){
+ header,.ring,.strip,.strip div,.hero .logo,.hero h1,.hero p,.hero .cta,.hero .shot>img,.wa{animation:none!important}
+ html{scroll-behavior:auto}
+ .rv,.rv.in{opacity:1;transform:none;transition:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="wrap">
+  <a href="#inicio" class="logo" aria-label="GRUFIX - início">
+   <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M97 62a37 37 0 1 1-12-34" fill="none" stroke="#92f52b" stroke-width="13" stroke-linecap="round"/><path d="M62 44l15 18-15 18-15-18z" fill="#fff"/></svg>
+   <b>GRU<i>FIX</i></b>
+  </a>
+  <button id="tg" aria-label="Abrir menu" aria-expanded="false"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <nav id="menu">
+   <a href="#inicio">Início</a>
+   <a href="comofunciona.html">Como funciona</a>
+   <a href="servicos.html">Serviços</a>
+   <a href="#contato" class="btn btn-g">Chamar técnico</a>
+  </nav>
+ </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero" id="inicio">
+ <svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><path d="M97 62a37 37 0 1 1-12-34" fill="none" stroke="#92f52b" stroke-width="9" stroke-linecap="round"/></svg>
+ <div class="wrap">
+  <div>
+   <div class="logo">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M97 62a37 37 0 1 1-12-34" fill="none" stroke="#92f52b" stroke-width="13" stroke-linecap="round"/><path d="M62 44l15 18-15 18-15-18z" fill="#fff"/></svg>
+    <b>GRU<i>FIX</i></b>
+   </div>
+   <h1>Assistência técnica que vai até você.</h1>
+   <p>Celular, computador, impressora e rede em Guarulhos, Zona Norte e Zona Leste. O técnico diagnostica na sua frente e explica o que precisa ser feito, sem burocracia.</p>
+   <div class="cta">
+    <a href="https://wa.me/5511980960531" target="_blank" rel="noopener" class="btn btn-g">Chamar no WhatsApp</a>
+    <a href="#servicos" class="btn btn-o">Ver serviços</a>
+   </div>
+  </div>
+  <div class="shot">
+   <img src="./upload/celular_grufix_01.jpeg" alt="Aparelhos em reparo na bancada da GRUFIX" width="1200" height="1600">
+   <img src="./upload/Imagem_Telas_Saco_Caixas.jpeg" alt="Embalagem GRUFIX: obrigado por confiar seu aparelho a nós" width="899" height="1599" loading="lazy">
+  </div>
+ </div>
+</section>
+
+<div class="strip" aria-hidden="true"><div>
+ <span>Celular</span><span>Computador</span><span>Impressora</span><span>Redes e Wi-Fi</span><span>Suporte a empresas</span><span>Guarulhos</span><span>Zona Norte</span><span>Zona Leste</span>
+ <span>Celular</span><span>Computador</span><span>Impressora</span><span>Redes e Wi-Fi</span><span>Suporte a empresas</span><span>Guarulhos</span><span>Zona Norte</span><span>Zona Leste</span>
+</div></div>
+
+<!-- SERVIÇOS -->
+<section id="servicos" class="light">
+ <div class="wrap">
+  <div class="head">
+   <h2>O que a GRUFIX resolve</h2>
+   <p>Os serviços mais pedidos, no seu endereço ou no balcão.</p>
+  </div>
+  <div class="svc">
+   <div class="posters">
+    <figure><img src="./upload/Post_Celular_Grufix.jpeg" alt="Troca de tela, bateria, conector e câmera de celular" width="1080" height="1440" loading="lazy"></figure>
+    <figure><img src="./upload/Fixados (1).png" alt="Montagem, limpeza, Windows, backup e upgrade de PC" width="1080" height="1440" loading="lazy"></figure>
+    <figure><img src="./upload/Post_Impressora.jpeg" alt="Impressora falhou? Limpeza, reparo de peças, configuração e troca de rolamento" width="1080" height="1440" loading="lazy"></figure>
+   </div>
+   <div class="list">
+   <div><h3>Manutenção de celular</h3><p>Troca de tela, bateria, conector e câmera, limpeza de conector e remoção de vírus. Android e iPhone.</p></div>
+   <div><h3>Computadores</h3><p>Montagem, limpeza técnica, instalação de Windows e Office, backup de arquivos e upgrade para jogos.</p></div>
+   <div><h3>Impressoras</h3><p>Limpeza profunda, reparo de peças, configuração e troca de rolamento.</p></div>
+   <div><h3>Redes e Wi-Fi</h3><p>Configuração de roteadores e mesh para acabar com os pontos sem sinal.</p></div>
+   <div><h3>Suporte a empresas</h3><p>Manutenção de máquinas, servidores, câmeras e backup em nuvem.</p></div>
+  </div>
+  </div>
+ </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section class="green" id="como-funciona">
+ <div class="wrap">
+  <h2>Três passos, sem enrolação</h2>
+  <div class="steps">
+   <div><h3>Você chama</h3><p>Conte pelo WhatsApp o que está acontecendo com o aparelho.</p></div>
+   <div><h3>A gente agenda</h3><p>Combinamos o melhor horário para o técnico ir até você.</p></div>
+   <div><h3>Resolvemos na hora</h3><p>Diagnóstico e reparo feitos na sua frente, com tudo explicado.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- TRABALHO -->
+<section id="trabalho" class="showcase light">
+ <div class="wrap work">
+  <div class="whead">
+   <h2>Feito na bancada da GRUFIX</h2>
+   <p>Trabalho real, com cuidado até na embalagem. Veja como montamos e cuidamos de computadores em Guarulhos.</p>
+  </div>
+  <div class="vid">
+   <video src="./upload/criativo_computador_guarulhos.mp4" controls muted loop playsinline preload="auto" width="478" height="850"></video>
+  </div>
+  <div class="wmore">
+   <ul class="pts">
+    <li>Montagem e limpeza de computadores</li>
+    <li>Instalação de Windows e programas</li>
+    <li>Backup de arquivos e upgrade para jogos</li>
+   </ul>
+   <a href="https://wa.me/5511980960531" target="_blank" rel="noopener" class="btn btn-g">Pedir orçamento</a>
+  </div>
+ </div>
+ <div class="wrap gal">
+  <h3>Direto da bancada</h3>
+  <div class="mas">
+   <figure><div class="ph"><img src="./upload/Limpando_Pc.jpeg" alt="Computador que não liga em manutenção" width="611" height="1087" loading="lazy"></div><figcaption><b>PC que não liga</b>Diagnóstico e reparo na bancada.</figcaption></figure>
+   <figure><div class="ph"><img style="object-position:50% 60%" src="./upload/limpando_Processador.jpeg" alt="Cooler de processador com poeira acumulada" width="718" height="1600" loading="lazy"></div><figcaption><b>Limpeza de cooler</b>Poeira removida do cooler e do dissipador.</figcaption></figure>
+   <figure><div class="ph"><img style="object-position:50% 88%" src="./upload/Manutencao_Tela_Feita.jpeg" alt="Celular aberto para manutenção na bancada" width="899" height="1599" loading="lazy"></div><figcaption><b>Manutenção de celular</b>Aparelho aberto para reparo interno.</figcaption></figure>
+   <figure><div class="ph"><img class="zoom" src="./upload/notebook_pe.jpeg" alt="Notebook Samsung na bancada para manutenção" width="1200" height="1600" loading="lazy"></div><figcaption><b>Manutenção de notebook</b>Revisão e reparo do equipamento.</figcaption></figure>
+   <figure><div class="ph"><img style="object-position:50% 100%" src="./upload/Manurtencao_celular_cbum.jpeg" alt="Tela nova de reposição e celular desmontado" width="899" height="1599" loading="lazy"></div><figcaption><b>Troca de tela</b>Tela nova separada para a troca.</figcaption></figure>
+   <figure><div class="ph"><img style="object-position:50% 72%" src="./upload/Pendrives.jpeg" alt="Pen drives com instaladores e programas na mão do técnico" width="1200" height="1600" loading="lazy"></div><figcaption><b>Instaladores e programas</b>Pen drives prontos para instalar no seu PC.</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<!-- ÁREA -->
+<section id="area">
+ <div class="wrap area">
+  <div>
+   <h2>Atendemos em Guarulhos, Zona Norte e Zona Leste</h2>
+   <p>Se o aparelho não pode ir até a loja, a loja vai até ele.</p>
+   <p class="chips-t">Regiões atendidas</p>
+   <ul class="chips">
+    <li>Guarulhos</li><li>Zona Norte</li><li>Zona Leste</li>
+   </ul>
+   <ul class="facts">
+    <li>Segunda a sábado, das 9h às 19h</li>
+    <li>Atendimento em residências e empresas</li>
+   </ul>
+   <a href="https://wa.me/5511980960531" target="_blank" rel="noopener" class="btn btn-g">Falar com a GRUFIX</a>
+  </div>
+  <img src="./upload/Localização Grufix.png" alt="Criativo GRUFIX: atendemos em toda Guarulhos e São Paulo/SP" width="1080" height="1440" loading="lazy">
+ </div>
+</section>
+
+<!-- SOBRE -->
+<section class="about-s light" id="sobre">
+ <div class="wrap about">
+  <div style="display:contents">
+   <img src="./upload/me.jpeg" alt="João Victor, fundador da GRUFIX" loading="lazy">
+   <div>
+    <h2>João Victor, fundador</h2>
+    <p>Nascido e criado em <strong>Guarulhos</strong>, João Victor fundou a GRUFIX para trazer transparência a um mercado em que o cliente quase nunca sabe o que foi feito no aparelho.</p>
+    <p>Hoje a GRUFIX atende em casa e em empresas, do hardware mais complexo à rede mais robusta, com <strong>excelência e integridade</strong>.</p>
+    <blockquote>"Na GRUFIX, não apenas reparamos máquinas; devolvemos tranquilidade e performance aos nossos clientes."</blockquote>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato">
+ <div class="wrap contact">
+  <div>
+   <h2>Fale com a GRUFIX</h2>
+   <p style="color:var(--mut);margin-top:1.2rem;max-width:40ch">Preencha os dados e receba um orçamento em minutos pelo WhatsApp.</p>
+   <img class="cposter" src="./upload/Fixados.jpg" alt="A tecnologia que você confia: celular, PC, empresas, redes e software" width="1080" height="1440" loading="lazy">
+  </div>
+  <form id="f">
+   <input type="text" name="name" required placeholder="Seu nome ou empresa" aria-label="Seu nome ou empresa">
+   <div class="row">
+    <input type="tel" id="phone" name="phone" required placeholder="WhatsApp" aria-label="WhatsApp">
+    <select name="location_type" aria-label="Tipo de local"><option value="residencial">Residência</option><option value="empresarial">Empresa</option></select>
+   </div>
+   <textarea name="message" required placeholder="Como podemos ajudar?" aria-label="Mensagem"></textarea>
+   <button type="submit" class="btn btn-g">Solicitar suporte</button>
+  </form>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div class="fg">
+   <div>
+    <a href="#inicio" class="logo"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M97 62a37 37 0 1 1-12-34" fill="none" stroke="#92f52b" stroke-width="13" stroke-linecap="round"/><path d="M62 44l15 18-15 18-15-18z" fill="#fff"/></svg><b>GRU<i>FIX</i></b></a>
+    <p>Assistência técnica focada em conveniência e performance. Levamos a solução até você.</p>
+   </div>
+   <div><h4>Navegação</h4><ul>
+    <li><a href="#inicio">Início</a></li><li><a href="comofunciona.html">Como funciona</a></li><li><a href="servicos.html">Serviços</a></li><li><a href="#contato">Agendamento</a></li></ul></div>
+   <div><h4>Serviços</h4><ul>
+    <li><a href="servicos.html">Conserto de celular</a></li><li><a href="servicos.html">Manutenção de PC</a></li><li><a href="servicos.html">Redes e Wi-Fi</a></li><li><a href="servicos.html">Suporte empresarial</a></li></ul></div>
+   <div><h4>Contato</h4><ul>
+    <li>Guarulhos, Zona Norte e Zona Leste. Atendimento na sua casa ou empresa</li>
+    <li><a href="https://wa.me/5511980960531">(11) 98096-0531</a></li>
+    <li>suporte@grufix.com.br</li>
+    <li><a href="#" aria-label="Instagram">Instagram</a> · <a href="#" aria-label="Facebook">Facebook</a></li></ul></div>
+  </div>
+  <div class="cp">
+   <span>&copy; 2026 GRUFIX. Todos os direitos reservados.</span>
+   <span>Desenvolvido por <a href="https://www.kodeo.site/" target="_blank" rel="noopener"><b>KODEO</b></a></span>
+  </div>
+ </div>
+</footer>
+
+<a href="https://wa.me/5511980960531" target="_blank" rel="noopener" class="wa" aria-label="Chamar no WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0d0d0d" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg></a>
+
+<script>
+const tg=document.getElementById('tg'),menu=document.getElementById('menu');
+const toggle=()=>{const on=menu.classList.toggle('on');tg.setAttribute('aria-expanded',on)};
+tg.addEventListener('click',toggle);
+menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu.classList.contains('on')&&toggle()));
+
+document.getElementById('phone').addEventListener('input',e=>{
+ let v=e.target.value.replace(/\D/g,'').slice(0,11);
+ if(v.length>2)v=`(${v.slice(0,2)}) ${v.slice(2)}`;
+ if(v.length>10)v=`${v.slice(0,10)}-${v.slice(10)}`;
+ e.target.value=v;
+});
+
+const v=document.querySelector('.vid video');
+if(v){
+ v.muted=true;
+ v.defaultMuted=true;
+ v.loop=true;
+ v.setAttribute('playsinline','');
+ const go=()=>v.play().catch(()=>{});
+ if('IntersectionObserver' in window){
+  new IntersectionObserver(([e])=>{e.isIntersecting?go():v.pause()},{threshold:.25}).observe(v);
+ }else{
+  go();
+ }
+}
+
+const rvSel='.head,.posters figure,.list div,.green h2,.steps div,.whead,.vid,.wmore,.gal h3,.mas figure,.area>div,.area>img,.about img,.about>div>div,.contact>div,.contact form,.fg>div';
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1,rootMargin:'0px 0px -5% 0px'});
+ document.querySelectorAll(rvSel).forEach(el=>{
+  const i=[...el.parentElement.children].indexOf(el);
+  el.style.setProperty('--d',Math.min(i%3,2)*.1+'s');
+  el.classList.add('rv');
+  io.observe(el);
+ });
+}
+
+const f=document.getElementById('f');
+f.addEventListener('submit',e=>{
+ e.preventDefault();
+ const b=f.querySelector('button'),d=new FormData(f);
+ b.textContent='Abrindo WhatsApp...';
+ const tipo=d.get('location_type')==='empresarial'?'Empresa':'Residência';
+ const msg=`Olá GRUFIX! Me chamo ${d.get('name')} (${tipo}). ${d.get('message')}`;
+ setTimeout(()=>{window.open(`https://wa.me/5511980960531?text=${encodeURIComponent(msg)}`,'_blank');f.reset();b.textContent='Solicitar suporte'},700);
+});
+</script>
+</body>
+</html>
