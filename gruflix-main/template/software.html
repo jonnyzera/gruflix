@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GRUFIX - Softwares e Sistemas para Assistência Técnica</title>
+<meta name="description" content="Sistemas desenvolvidos pela GRUFIX: Gestão completa de Ordem de Serviço (OS) com rastreamento pelo WhatsApp e Sistema Rápido de Orçamento de Celular.">
+<meta property="og:image" content="celular_grufix_04.jpeg">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="./upload/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#0d0d0d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800;900&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --g:#92f52b;
+  --ink:#0d0d0d;
+  --paper:#f4f6ef;
+  --ink2:#181818;
+  --line:#2b2b2b;
+  --txt:#f4f6ef;
+  --mut:rgba(244,246,239,.74);
+  --r:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:'Figtree',sans-serif;background:var(--ink);color:var(--txt);line-height:1.6;overflow-x:hidden}
+img,svg,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--g);outline-offset:3px}
+.wrap{width:min(1180px,92%);margin:0 auto}
+
+/* Tipografia */
+h1,h2,h3,.disp{font-family:'Unbounded',sans-serif;line-height:1.05;letter-spacing:-.03em}
+h2{font-size:clamp(1.75rem,4.8vw,3.5rem);font-weight:800;overflow-wrap:break-word}
+.badge{display:inline-flex;align-items:center;gap:.5rem;padding:.45rem 1rem;border-radius:999px;background:rgba(146,245,43,.14);border:1px solid rgba(146,245,43,.4);color:var(--g);font-weight:700;font-size:.82rem;text-transform:uppercase;letter-spacing:.05em;margin-bottom:1.2rem}
+.badge::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--g);box-shadow:0 0 10px var(--g)}
+
+/* Botões */
+.btn{text-align:center;justify-content:center;display:inline-flex;align-items:center;gap:.65rem;padding:1rem 1.75rem;border-radius:999px;font-weight:700;font-size:1rem;transition:transform .2s,background .2s,box-shadow .2s,border-color .2s;border:0}
+.btn-g{background:var(--g);color:#0d0d0d}
+.btn-g:hover{transform:translateY(-2px);background:#fff}
+.btn-o{border:2px solid var(--txt);background:transparent;color:var(--txt)}
+.btn-o:hover{background:var(--txt);color:#0d0d0d;transform:translateY(-2px)}
+
+/* Logo */
+.logo{display:inline-flex;align-items:center;gap:.7rem}
+.logo svg{width:44px;height:44px;flex:none}
+.logo b{font-family:'Unbounded',sans-serif;font-weight:900;font-size:1.55rem;letter-spacing:-.04em;color:#fff}
+.logo b i{font-style:normal;color:var(--g)}
+
+/* Header */
+header{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(13,13,13,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);animation:navDrop .75s cubic-bezier(.16,1,.3,1) both}
+@keyframes navDrop{from{opacity:0;transform:translateY(-100%)}to{opacity:1;transform:translateY(0)}}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+nav{display:flex;align-items:center;gap:2rem;font-weight:500}
+nav a:not(.btn):hover{color:var(--g)}
+nav .btn{padding:.7rem 1.3rem;font-size:.92rem}
+#tg{display:none;background:none;border:0;color:var(--g);cursor:pointer}
+
+/* Hero */
+.hero{min-height:100svh;padding:125px 0 80px;position:relative;overflow:hidden;display:flex;align-items:center;background:radial-gradient(65% 75% at 85% 20%,rgba(146,245,43,.22),transparent 62%),var(--ink)}
+.ring{position:absolute;right:-14vw;top:50%;width:min(960px,95vw);aspect-ratio:1;translate:0 -50%;opacity:.15;animation:ringIntro 1.4s cubic-bezier(.16,1,.3,1) both,spin 60s linear 1.2s infinite;pointer-events:none}
+@keyframes ringIntro{from{opacity:0;transform:scale(.82) rotate(-35deg)}to{opacity:.15;transform:scale(1) rotate(0deg)}}
+@keyframes spin{to{rotate:360deg}}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:3.5rem;align-items:center}
+.hero h1{font-size:clamp(2rem,4.5vw,3.5rem);font-weight:800;margin-bottom:1.2rem}
+.hero h1 span{color:var(--g)}
+.hero p{color:var(--mut);font-size:1.15rem;max-width:48ch;margin-bottom:2rem}
+.cta{display:flex;flex-wrap:wrap;gap:1rem}
+
+/* Destaque Visual do Hero */
+.hero-shot{position:relative;width:min(100%,390px);justify-self:center}
+.hero-shot .frame{border-radius:var(--r);overflow:hidden;border:4px solid #0d0d0d;background:#000;box-shadow:0 0 0 10px #0d0d0d,0 0 0 11px var(--g);aspect-ratio:9/16}
+.hero-shot video,.hero-shot img{width:100%;height:100%;object-fit:cover;display:block}
+.status-pill{position:absolute;left:-16px;bottom:22px;z-index:3;background:var(--g);color:#0d0d0d;padding:.9rem 1.3rem;border-radius:20px;box-shadow:0 18px 40px rgba(0,0,0,.75);border:3px solid #0d0d0d;transform:rotate(-2deg);pointer-events:none}
+.status-pill small{display:block;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.status-pill strong{font-family:'Unbounded',sans-serif;font-size:1.25rem;font-weight:900;line-height:1.15}
+
+/* Animações Hero */
+@keyframes heroUp{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:translateY(0)}}
+@keyframes heroPhoto{from{opacity:0;transform:translateY(42px) scale(.95)}to{opacity:1;transform:translateY(0) scale(1)}}
+.hero .badge{animation:heroUp .8s cubic-bezier(.16,1,.3,1) .08s both}
+.hero h1{animation:heroUp .85s cubic-bezier(.16,1,.3,1) .18s both}
+.hero p{animation:heroUp .85s cubic-bezier(.16,1,.3,1) .28s both}
+.hero .cta{animation:heroUp .85s cubic-bezier(.16,1,.3,1) .38s both}
+.hero-shot{animation:heroPhoto 1s cubic-bezier(.16,1,.3,1) .3s both}
+
+/* Faixa Verde Rolante */
+.strip{background:var(--g);color:#0d0d0d;overflow:hidden;white-space:nowrap;padding:1rem 0;animation:heroUp .8s cubic-bezier(.16,1,.3,1) .55s both}
+.strip div{display:inline-flex;gap:3rem;animation:mq 26s linear infinite;font-family:'Unbounded',sans-serif;font-weight:800;font-size:1.1rem}
+.strip span{display:inline-flex;align-items:center;gap:3rem}
+.strip span::after{content:"";width:13px;height:13px;background:#0d0d0d;rotate:45deg}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+section{padding:105px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:2rem;flex-wrap:wrap;margin-bottom:3.5rem}
+.head p{color:var(--mut);max-width:46ch;font-size:1.08rem}
+
+/* Seção Clara */
+.light{background:var(--paper);color:var(--ink);--ink2:#ffffff;--line:#d5dacb;--mut:rgba(13,13,13,.74)}
+.light .btn-g{background:var(--ink);color:var(--paper)}
+.light .btn-g:hover{background:var(--g);color:var(--ink)}
+.light .btn-o{border-color:var(--ink);color:var(--ink)}
+.light .btn-o:hover{background:var(--ink);color:var(--paper)}
+.light .badge{background:rgba(13,13,13,.08);border-color:rgba(13,13,13,.2);color:var(--ink)}
+.light .badge::before{background:var(--ink);box-shadow:none}
+
+/* Cards dos 2 Softwares */
+.soft-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem}
+.soft-card{background:var(--ink2);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .3s ease,box-shadow .3s ease}
+.soft-card:hover{transform:translateY(-6px);box-shadow:0 24px 50px rgba(13,13,13,.1)}
+.soft-img{position:relative;aspect-ratio:16/10;background:#111;overflow:hidden;border-bottom:1px solid var(--line)}
+.soft-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.soft-card:hover .soft-img img{transform:scale(1.04)}
+.soft-tag{position:absolute;top:1rem;left:1rem;z-index:2;background:var(--g);color:#0d0d0d;font-family:'Unbounded',sans-serif;font-size:.74rem;font-weight:800;padding:.4rem .85rem;border-radius:999px}
+.soft-body{padding:2rem;display:flex;flex-direction:column;flex:1}
+.soft-url{display:inline-flex;align-items:center;gap:.4rem;font-size:.86rem;font-weight:700;color:var(--ink);background:rgba(146,245,43,.35);padding:.3rem .75rem;border-radius:8px;margin-bottom:.9rem;width:fit-content}
+.soft-body h3{font-size:1.5rem;margin-bottom:.6rem}
+.soft-body p{color:var(--mut);margin-bottom:1.3rem}
+.specs{list-style:none;display:grid;gap:.65rem;margin-bottom:1.8rem;padding-top:1.2rem;border-top:1px solid var(--line);font-size:.96rem}
+.specs li{position:relative;padding-left:1.5rem;font-weight:500}
+.specs li::before{content:"";position:absolute;left:0;top:.52em;width:.6rem;height:.6rem;background:var(--ink);rotate:45deg}
+.soft-actions{margin-top:auto;display:flex;flex-wrap:wrap;gap:.8rem;padding-top:1.2rem;border-top:1px solid var(--line)}
+.soft-actions .btn{flex:1;min-width:160px;padding:.9rem 1.2rem;font-size:.94rem}
+
+/* Galeria de 3 fotos para prints dos sistemas */
+.gal-title{margin-top:4rem;margin-bottom:1.5rem;font-size:clamp(1.3rem,2.6vw,1.8rem)}
+.shot-slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem}
+.shot-slot{display:flex;flex-direction:column}
+.shot-slot .ph{aspect-ratio:4/3;border-radius:var(--r);overflow:hidden;background:#0d0d0d;border:1px solid var(--line);border-bottom:4px solid var(--g)}
+.shot-slot img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.shot-slot:hover img{transform:scale(1.04)}
+.shot-slot figcaption{display:grid;gap:.15rem;padding:.9rem .2rem 0;font-size:.92rem;color:var(--mut)}
+.shot-slot figcaption b{position:relative;padding-left:1.3rem;font-size:1rem;color:var(--ink)}
+.shot-slot figcaption b::before{content:"";position:absolute;left:.1rem;top:.5em;width:.6rem;height:.6rem;background:var(--ink);rotate:45deg}
+
+/* Fluxo Obrigatório */
+.flow-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem;counter-reset:f}
+.flow-card{background:var(--ink2);border:1px solid var(--line);border-radius:var(--r);padding:2.2rem;counter-increment:f;position:relative;transition:border-color .3s,transform .3s}
+.flow-card:hover{border-color:var(--g);transform:translateY(-4px)}
+.flow-card::before{content:"Passo 0" counter(f);display:inline-block;padding:.35rem .85rem;border-radius:999px;background:var(--g);color:#0d0d0d;font-family:'Unbounded',sans-serif;font-size:.75rem;font-weight:800;margin-bottom:1.2rem}
+.flow-card h3{font-size:1.3rem;margin-bottom:.6rem}
+.flow-card p{color:var(--mut)}
+
+/* Benefícios */
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.4rem}
+.feat{background:var(--ink2);border:1px solid var(--line);border-radius:var(--r);padding:1.8rem}
+.feat h3{font-size:1.15rem;margin-bottom:.45rem;color:var(--ink)}
+.feat p{color:var(--mut);font-size:.96rem}
+
+/* Contato */
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4rem;align-items:start}
+.facts{display:grid;gap:.8rem;margin:1.8rem 0 2rem}
+.facts li{list-style:none;padding:.95rem 1.2rem;border-left:4px solid var(--g);background:var(--ink2);font-weight:500}
+form{display:grid;gap:1rem;background:var(--ink2);padding:2rem;border-radius:var(--r);border:1px solid var(--line)}
+input,select,textarea{width:100%;padding:1.05rem 1.25rem;border-radius:14px;border:1px solid var(--line);background:var(--ink);color:#fff;font:inherit;transition:border-color .25s}
+input:focus,select:focus,textarea:focus{border-color:var(--g);outline:none}
+textarea{min-height:110px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+
+/* Footer */
+footer{border-top:1px solid var(--line);padding:70px 0 30px;background:#0d0d0d}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2.5rem;margin-bottom:3rem}
+footer h4{font-family:'Unbounded',sans-serif;font-size:.9rem;margin-bottom:1rem}
+footer li{list-style:none;margin-bottom:.55rem;color:var(--mut)}
+footer li a:hover{color:var(--g)}
+footer p{color:var(--mut);margin-top:1rem;max-width:34ch}
+.cp{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding-top:1.5rem;border-top:1px solid var(--line);color:rgba(244,246,239,.62);font-size:.88rem}
+.cp a:hover{color:var(--g)}
+
+/* Botão WhatsApp Flutuante */
+.wa{position:fixed;right:22px;bottom:22px;z-index:60;width:60px;height:60px;border-radius:50%;background:var(--g);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.6);transition:transform .2s;animation:waPop .6s cubic-bezier(.34,1.56,.64,1) .8s both}
+@keyframes waPop{from{opacity:0;transform:scale(0)}to{opacity:1;transform:scale(1)}}
+.wa:hover{transform:scale(1.08)}
+
+/* Responsividade */
+@media(max-width:960px){
+  .hero .wrap,.contact{grid-template-columns:minmax(0,1fr);gap:2.8rem}
+}
+@media(max-width:900px){
+  #tg{display:block}
+  nav{position:fixed;top:76px;left:0;right:0;flex-direction:column;align-items:flex-start;gap:1.2rem;padding:1.8rem 4%;background:#0d0d0d;border-bottom:3px solid var(--g);translate:0 -130%;transition:translate .35s}
+  nav.on{translate:0 0}
+  .soft-grid,.flow-grid,.shot-slots{grid-template-columns:minmax(0,1fr)}
+  section{padding:80px 0}
+  .hero{padding-top:108px}
+}
+@media(max-width:560px){
+  .row{grid-template-columns:minmax(0,1fr)}
+  .cta .btn,.soft-actions .btn{width:100%}
+  .status-pill{left:10px;bottom:12px;padding:.75rem 1rem}
+  .status-pill strong{font-size:1.05rem}
+}
+
+/* Scroll Reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .75s cubic-bezier(.16,1,.3,1),transform .75s cubic-bezier(.16,1,.3,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:translateY(0)}
+@media(prefers-reduced-motion:reduce){
+  header,.ring,.strip div,.hero .badge,.hero h1,.hero p,.hero .cta,.hero-shot,.wa{animation:none!important}
+  html{scroll-behavior:auto}
+  .rv,.rv.in{opacity:1;transform:none;transition:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a href="index.html" class="logo" aria-label="GRUFIX - início">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M97 62a37 37 0 1 1-12-34" fill="none" stroke="#92f52b" stroke-width="13" stroke-linecap="round"/><path d="M62 44l15 18-15 18-15-18z" fill="#fff"/></svg>
+      <b>GRU<i>FIX</i></b>
+    </a>
+    <button id="tg" aria-label="Abrir menu" aria-expanded="false">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <nav id="menu">
+      <a href="index.html">Início</a>
+      <a href="canais.html">Canais</a>
+      <a href="software.html" style="color:var(--g);font-weight:700">Softwares</a>
+      <a href="#contato" class="btn btn-g">Solicitar acesso</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><path d="M97 62a37 37 0 1 1-12-34" fill="none" stroke="#92f52b" stroke-width="9" stroke-linecap="round"/></svg>
+    <div class="wrap">
+      <div>
+        <span class="badge">Tecnologia Própria &bull; Para Assistências</span>
+        <h1>Sistemas que organizam sua <span>assistência técnica</span>.</h1>
+        <p>Chega de perder tempo anotando serviço no papel. Conheça o <strong>GRUFIX OS</strong> para controle interno completo e o <strong>OrçaCell</strong> para gerar orçamentos de celular na hora.</p>
+        <div class="cta">
+          <a href="#sistemas" class="btn btn-g">Conhecer os sistemas</a>
+          <a href="#contato" class="btn btn-o">Quero usar na minha loja</a>
+        </div>
+      </div>
+
+      <!-- Vídeo de demonstração do sistema no Hero -->
+      <div class="hero-shot">
+        <div class="frame">
+          <video src="./upload/softwareOS.mp4" controls muted loop playsinline preload="metadata" poster="./upload/software_hero.jpeg"></video>
+        </div>
+        <div class="status-pill">
+          <small>100% Online &bull; Celular e PC</small>
+          <strong>OS + Rastreio WhatsApp</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAIXA VERDE -->
+  <div class="strip" aria-hidden="true">
+    <div>
+      <span>Ordem de Serviço (OS)</span><span>Link no WhatsApp</span><span>Orçamento Rápido</span><span>Controle de Clientes</span><span>Fotos do Aparelho</span><span>Laudo Técnico</span><span>GRUFIX Softwares</span>
+      <span>Ordem de Serviço (OS)</span><span>Link no WhatsApp</span><span>Orçamento Rápido</span><span>Controle de Clientes</span><span>Fotos do Aparelho</span><span>Laudo Técnico</span><span>GRUFIX Softwares</span>
+    </div>
+  </div>
+
+  <!-- OS DOIS SISTEMAS -->
+  <section id="sistemas" class="light">
+    <div class="wrap">
+      <div class="head">
+        <h2>Dois softwares feitos na prática da bancada</h2>
+        <p>Desenvolvidos para resolver a rotina real de quem conserta celular, computador e eletrônicos.</p>
+      </div>
+
+      <div class="soft-grid">
+        <!-- Software 1: Gestão Interna e OS -->
+        <article class="soft-card">
+          <div class="soft-img">
+            <span class="soft-tag">Controle Interno &amp; OS</span>
+            <img src="./upload/OS.png" alt="Painel GRUFIX OS - Gestão de clientes, equipamentos e ordens de serviço" loading="lazy">
+          </div>
+          <div class="soft-body">
+            <span class="soft-url">grufix.ai.studio</span>
+            <h3>GRUFIX OS &mdash; Gestão Interna</h3>
+            <p>Sistema completo para organizar clientes, equipamentos na bancada, laudos técnicos e acompanhar cada ordem de serviço pelo celular ou computador.</p>
+            <ul class="specs">
+              <li>Cadastro completo de clientes e aparelhos (marca, modelo, IMEI/série)</li>
+              <li>Ordem de serviço sequencial automática com status em tempo real</li>
+              <li>Anexo de fotos de entrada e evidências do aparelho</li>
+              <li>Envio com 1 clique pelo WhatsApp com link exclusivo de acompanhamento</li>
+            </ul>
+            <div class="soft-actions">
+              <a href="https://grufix.ai.studio/" target="_blank" rel="noopener" class="btn btn-g">Acessar Sistema</a>
+              <button type="button" class="btn btn-o select-soft" data-soft="GRUFIX OS - Sistema de Gestão Interna (grufix.ai.studio)">Solicitar Acesso</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Software 2: Orçamento Rápido de Celular -->
+        <article class="soft-card">
+          <div class="soft-img">
+            <span class="soft-tag">Balcão &amp; WhatsApp</span>
+            <img src="./upload/orcamentosgrufix.png" alt="Sistema de Orçamento Rápido de Celular GRUFIX" loading="lazy">
+          </div>
+          <div class="soft-body">
+            <span class="soft-url">sistema-celular-v2m.vercel.app</span>
+            <h3>OrçaCell &mdash; Orçamento Rápido</h3>
+            <p>Ferramenta ágil para calcular e montar orçamentos de manutenção de celular em segundos, sem enrolação na hora de responder o cliente.</p>
+            <ul class="specs">
+              <li>Montagem rápida de orçamento (tela, bateria, conector, placa)</li>
+              <li>Cálculo claro de peça + mão de obra na hora</li>
+              <li>Visual limpo e direto para usar no celular ou balcão</li>
+              <li>Ideal para fechar mais serviços no atendimento rápido</li>
+            </ul>
+            <div class="soft-actions">
+              <a href="https://sistema-celular-v2m.vercel.app/" target="_blank" rel="noopener" class="btn btn-g">Abrir Orçador</a>
+              <button type="button" class="btn btn-o select-soft" data-soft="Sistema de Orçamento Rápido (sistema-celular-v2m.vercel.app)">Quero Usar</button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- GALERIA DE 3 FOTOS PARA VOCÊ COLOCAR OS PRINTS DO SISTEMA -->
+      <h3 class="gal-title">Telas e recursos na prática</h3>
+      <div class="shot-slots">
+        <figure class="shot-slot">
+          <div class="ph">
+            <img src="./upload/GestaoOs.jpeg" alt="Painel principal e visão geral de OS no computador" loading="lazy">
+          </div>
+          <figcaption>
+            <b>Painel de controle completo</b>
+            Visão geral de clientes, OS em aberto e aprovadas.
+          </figcaption>
+        </figure>
+
+        <figure class="shot-slot">
+          <div class="ph">
+            <img src="./upload/sap.avif" alt="Envio da proposta e link da OS pelo WhatsApp" loading="lazy">
+          </div>
+          <figcaption>
+            <b>Envio direto no WhatsApp</b>
+            Mensagem formatada com valor, status e link do cliente.
+          </figcaption>
+        </figure>
+
+        <figure class="shot-slot">
+          <div class="ph">
+            <img src="./upload/teste01.png" alt="Portal de acompanhamento da Ordem de Serviço no celular do cliente" loading="lazy">
+          </div>
+          <figcaption>
+            <b>Portal de rastreio do cliente</b>
+            Cliente acompanha status, laudo e fotos pelo celular.
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- FLUXO OBRIGATÓRIO DO SISTEMA -->
+  <section id="fluxo">
+    <div class="wrap">
+      <div class="head">
+        <h2>Fluxo organizado em 3 etapas</h2>
+        <p>No GRUFIX OS, nenhum serviço fica perdido ou sem histórico.</p>
+      </div>
+
+      <div class="flow-grid">
+        <div class="flow-card">
+          <h3>Cadastro do Cliente</h3>
+          <p>Registre nome, WhatsApp e observações uma única vez no banco de dados da assistência.</p>
+        </div>
+        <div class="flow-card">
+          <h3>Vínculo do Equipamento</h3>
+          <p>Associe o aparelho ao cliente com categoria, marca, modelo, cor e número de série/IMEI.</p>
+        </div>
+        <div class="flow-card">
+          <h3>OS &amp; Link ao Cliente</h3>
+          <p>Gere a Ordem de Serviço com laudo, fotos e valor, e envie o link de acompanhamento pelo WhatsApp.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BENEFÍCIOS PARA ASSISTÊNCIAS -->
+  <section class="light" id="vantagens">
+    <div class="wrap">
+      <div class="head">
+        <h2>Por que usar os sistemas GRUFIX?</h2>
+        <p>Pensado por quem vive o dia a dia de bancada e atendimento.</p>
+      </div>
+      <div class="feat-grid">
+        <div class="feat">
+          <h3>Funciona no Celular e PC</h3>
+          <p>Acesse de qualquer lugar: na bancada pelo computador ou na rua pelo celular.</p>
+        </div>
+        <div class="feat">
+          <h3>Transparência Total</h3>
+          <p>O cliente vê o defeito reclamado, o laudo técnico, as fotos de entrada e o valor aprovado.</p>
+        </div>
+        <div class="feat">
+          <h3>Zero Papel e Retrabalho</h3>
+          <p>Histórico salvo na nuvem com busca rápida por número da OS, cliente ou aparelho.</p>
+        </div>
+        <div class="feat">
+          <h3>Liberação Direta</h3>
+          <p>Tem uma assistência técnica? Entre em contato que liberamos o acesso para sua equipe.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO / SOLICITAR ACESSO -->
+  <section id="contato">
+    <div class="wrap contact">
+      <div>
+        <span class="badge">Para Assistências e Técnicos</span>
+        <h2>Quer usar o sistema na sua assistência?</h2>
+        <p style="color:var(--mut);margin-top:1.1rem;max-width:44ch">Preencha os dados ao lado e fale direto comigo no WhatsApp para liberar seu acesso ou tirar dúvidas.</p>
+        <ul class="facts">
+          <li><strong>GRUFIX OS:</strong> controle interno, OS e rastreio via WhatsApp</li>
+          <li><strong>OrçaCell:</strong> orçamentos rápidos de manutenção de celular</li>
+          <li>Suporte direto com o desenvolvedor e técnico João Victor</li>
+        </ul>
+      </div>
+
+      <form id="f">
+        <input type="text" name="name" required placeholder="Seu nome ou nome da assistência" aria-label="Seu nome">
+        <div class="row">
+          <input type="tel" id="phone" name="phone" required placeholder="WhatsApp" aria-label="WhatsApp">
+          <select id="sistema" name="sistema" aria-label="Sistema de interesse">
+            <option value="GRUFIX OS - Sistema de Gestão Interna (grufix.ai.studio)">GRUFIX OS (Gestão + OS)</option>
+            <option value="Sistema de Orçamento Rápido (sistema-celular-v2m.vercel.app)">OrçaCell (Orçamentos)</option>
+            <option value="Os dois sistemas GRUFIX">Os dois sistemas</option>
+          </select>
+        </div>
+        <textarea name="message" placeholder="Conte um pouco sobre sua loja ou quantos técnicos atendem (Opcional)" aria-label="Mensagem"></textarea>
+        <button type="submit" class="btn btn-g">Solicitar acesso no WhatsApp</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fg">
+      <div>
+        <a href="index.html" class="logo">
+          <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M97 62a37 37 0 1 1-12-34" fill="none" stroke="#92f52b" stroke-width="13" stroke-linecap="round"/><path d="M62 44l15 18-15 18-15-18z" fill="#fff"/></svg>
+          <b>GRU<i>FIX</i></b>
+        </a>
+        <p>Assistência técnica focada em conveniência e performance. Levamos a solução até você.</p>
+      </div>
+      <div>
+        <h4>Navegação</h4>
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="canais.html">Canais</a></li>
+          <li><a href="software.html">Softwares</a></li>
+          <li><a href="#contato">Solicitar acesso</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Softwares GRUFIX</h4>
+        <ul>
+          <li><a href="https://grufix.ai.studio/" target="_blank" rel="noopener">GRUFIX OS (Gestão)</a></li>
+          <li><a href="https://sistema-celular-v2m.vercel.app/" target="_blank" rel="noopener">OrçaCell (Orçamentos)</a></li>
+          <li><a href="#fluxo">Como funciona</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contato</h4>
+        <ul>
+          <li>Guarulhos, Zona Norte e Zona Leste. Atendimento na sua casa ou empresa</li>
+          <li><a href="https://wa.me/5511980960531" target="_blank" rel="noopener">(11) 98096-0531</a></li>
+          <li>suporte@grufix.com.br</li>
+        </ul>
+      </div>
+    </div>
+    <div class="cp">
+      <span>&copy; 2026 GRUFIX. Todos os direitos reservados.</span>
+      <span>Desenvolvido por <a href="https://www.kodeo.site/" target="_blank" rel="noopener"><b>KODEO</b></a></span>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/5511980960531?text=Ol%C3%A1%20GRUFIX!%20Vi%20os%20softwares%20de%20gest%C3%A3o%20e%20or%C3%A7amento%20e%20quero%20saber%20mais." target="_blank" rel="noopener" class="wa" aria-label="Chamar no WhatsApp">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0d0d0d" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg>
+</a>
+
+<script>
+// Reprodução automática silenciosa do vídeo ao entrar na tela (igual ao index.html)
+const heroVid = document.querySelector('.hero-shot video');
+if (heroVid) {
+  heroVid.muted = true;
+  heroVid.defaultMuted = true;
+  heroVid.loop = true;
+  heroVid.setAttribute('playsinline', '');
+  const playVid = () => heroVid.play().catch(() => {});
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => { e.isIntersecting ? playVid() : heroVid.pause(); }, { threshold: .25 }).observe(heroVid);
+  } else {
+    playVid();
+  }
+}
+
+// Menu mobile
+const tg = document.getElementById('tg'), menu = document.getElementById('menu');
+const toggle = () => {
+  const on = menu.classList.toggle('on');
+  tg.setAttribute('aria-expanded', on);
+};
+tg.addEventListener('click', toggle);
+menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.contains('on') && toggle()));
+
+// Máscara de telefone
+document.getElementById('phone').addEventListener('input', e => {
+  let v = e.target.value.replace(/\D/g, '').slice(0, 11);
+  if (v.length > 2) v = `(${v.slice(0, 2)}) ${v.slice(2)}`;
+  if (v.length > 10) v = `${v.slice(0, 10)}-${v.slice(10)}`;
+  e.target.value = v;
+});
+
+// Botões preenchem o formulário de solicitação de acesso
+document.querySelectorAll('.select-soft').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const soft = btn.getAttribute('data-soft');
+    const select = document.getElementById('sistema');
+    for (let opt of select.options) {
+      if (opt.value === soft) {
+        select.value = soft;
+        break;
+      }
+    }
+    document.getElementById('contato').scrollIntoView({ behavior: 'smooth' });
+    setTimeout(() => document.querySelector('#f input[name="name"]').focus(), 500);
+  });
+});
+
+// Envio do formulário para o WhatsApp
+const f = document.getElementById('f');
+f.addEventListener('submit', e => {
+  e.preventDefault();
+  const b = f.querySelector('button');
+  const d = new FormData(f);
+  b.textContent = 'Abrindo WhatsApp...';
+  const extra = d.get('message') ? ` Obs: ${d.get('message')}` : '';
+  const msg = `Olá GRUFIX! Sou ${d.get('name')} (${d.get('phone')}) e quero acesso ao software: *${d.get('sistema')}*.${extra}`;
+  setTimeout(() => {
+    window.open(`https://wa.me/5511980960531?text=${encodeURIComponent(msg)}`, '_blank');
+    f.reset();
+    b.textContent = 'Solicitar acesso no WhatsApp';
+  }, 600);
+});
+
+// Animação suave ao rolar a página
+const rvSel = '.head,.soft-card,.shot-slot,.flow-card,.feat,.contact>div,.contact form,.fg>div';
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('in');
+      io.unobserve(e.target);
+    }
+  }), { threshold: .1, rootMargin: '0px 0px -5% 0px' });
+
+  document.querySelectorAll(rvSel).forEach(el => {
+    const i = [...el.parentElement.children].indexOf(el);
+    el.style.setProperty('--d', Math.min(i % 3, 2) * .1 + 's');
+    el.classList.add('rv');
+    io.observe(el);
+  });
+}
+</script>
+</body>
+</html>

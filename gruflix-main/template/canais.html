@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GRUFIX - Canais, Fire Stick e TV Box</title>
+<meta name="description" content="Venda de Fire TV Stick, TV Box 4K e planos de canais licenciados por R$ 30/mês com instalação e suporte GRUFIX.">
+<meta property="og:image" content="celular_grufix_04.jpeg">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="./upload/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#0d0d0d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800;900&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --g:#92f52b;
+  --ink:#0d0d0d;
+  --paper:#f4f6ef;
+  --ink2:#181818;
+  --line:#2b2b2b;
+  --txt:#f4f6ef;
+  --mut:rgba(244,246,239,.74);
+  --r:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:'Figtree',sans-serif;background:var(--ink);color:var(--txt);line-height:1.6;overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--g);outline-offset:3px}
+.wrap{width:min(1180px,92%);margin:0 auto}
+
+/* Tipografia */
+h1,h2,h3,.disp{font-family:'Unbounded',sans-serif;line-height:1.05;letter-spacing:-.03em}
+h2{font-size:clamp(1.75rem,4.8vw,3.5rem);font-weight:800;overflow-wrap:break-word}
+.badge{display:inline-flex;align-items:center;gap:.5rem;padding:.45rem 1rem;border-radius:999px;background:rgba(146,245,43,.14);border:1px solid rgba(146,245,43,.4);color:var(--g);font-weight:700;font-size:.82rem;text-transform:uppercase;letter-spacing:.05em;margin-bottom:1.2rem}
+.badge::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--g);box-shadow:0 0 10px var(--g)}
+
+/* Botões */
+.btn{text-align:center;justify-content:center;display:inline-flex;align-items:center;gap:.65rem;padding:1rem 1.75rem;border-radius:999px;font-weight:700;font-size:1rem;transition:transform .2s,background .2s,box-shadow .2s,border-color .2s;border:0}
+.btn-g{background:var(--g);color:#0d0d0d}
+.btn-g:hover{transform:translateY(-2px);background:#fff}
+.btn-o{border:2px solid var(--txt);background:transparent;color:var(--txt)}
+.btn-o:hover{background:var(--txt);color:#0d0d0d;transform:translateY(-2px)}
+
+/* Logo (Padrão idêntico ao index.html) */
+.logo{display:inline-flex;align-items:center;gap:.7rem}
+.logo svg{width:44px;height:44px;flex:none}
+.logo b{font-family:'Unbounded',sans-serif;font-weight:900;font-size:1.55rem;letter-spacing:-.04em;color:#fff}
+.logo b i{font-style:normal;color:var(--g)}
+
+/* Header (Padrão idêntico ao index.html) */
+header{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(13,13,13,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);animation:navDrop .75s cubic-bezier(.16,1,.3,1) both}
+@keyframes navDrop{from{opacity:0;transform:translateY(-100%)}to{opacity:1;transform:translateY(0)}}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+nav{display:flex;align-items:center;gap:2rem;font-weight:500}
+nav a:not(.btn):hover{color:var(--g)}
+nav .btn{padding:.7rem 1.3rem;font-size:.92rem}
+#tg{display:none;background:none;border:0;color:var(--g);cursor:pointer}
+
+/* Hero */
+.hero{min-height:100svh;padding:125px 0 80px;position:relative;overflow:hidden;display:flex;align-items:center;background:radial-gradient(65% 75% at 85% 20%,rgba(146,245,43,.22),transparent 62%),var(--ink)}
+.ring{position:absolute;right:-14vw;top:50%;width:min(960px,95vw);aspect-ratio:1;translate:0 -50%;opacity:.15;animation:ringIntro 1.4s cubic-bezier(.16,1,.3,1) both,spin 60s linear 1.2s infinite;pointer-events:none}
+@keyframes ringIntro{from{opacity:0;transform:scale(.82) rotate(-35deg)}to{opacity:.15;transform:scale(1) rotate(0deg)}}
+@keyframes spin{to{rotate:360deg}}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:3.5rem;align-items:center}
+.hero h1{font-size:clamp(2rem,4.5vw,3.5rem);font-weight:800;margin-bottom:1.2rem}
+.hero h1 span{color:var(--g)}
+.hero p{color:var(--mut);font-size:1.15rem;max-width:46ch;margin-bottom:2rem}
+.cta{display:flex;flex-wrap:wrap;gap:1rem}
+
+/* Destaque visual do Hero com o criativo oficial */
+.hero-poster{position:relative;width:min(100%,390px);justify-self:center}
+.hero-poster img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:var(--r);border:1px solid var(--line);box-shadow:0 0 0 10px #0d0d0d,0 0 0 11px var(--g)}
+.price-pill{position:absolute;left:-16px;bottom:22px;background:var(--g);color:#0d0d0d;padding:.95rem 1.35rem;border-radius:20px;box-shadow:0 18px 40px rgba(0,0,0,.75);border:3px solid #0d0d0d;transform:rotate(-2deg)}
+.price-pill small{display:block;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.price-pill strong{font-family:'Unbounded',sans-serif;font-size:1.6rem;font-weight:900;line-height:1.1}
+.price-pill span{font-size:.82rem;font-weight:700}
+
+/* Animações Hero */
+@keyframes heroUp{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:translateY(0)}}
+@keyframes heroPhoto{from{opacity:0;transform:translateY(42px) scale(.95)}to{opacity:1;transform:translateY(0) scale(1)}}
+.hero .badge{animation:heroUp .8s cubic-bezier(.16,1,.3,1) .08s both}
+.hero h1{animation:heroUp .85s cubic-bezier(.16,1,.3,1) .18s both}
+.hero p{animation:heroUp .85s cubic-bezier(.16,1,.3,1) .28s both}
+.hero .cta{animation:heroUp .85s cubic-bezier(.16,1,.3,1) .38s both}
+.hero-poster{animation:heroPhoto 1s cubic-bezier(.16,1,.3,1) .3s both}
+
+/* Faixa Verde Rolante */
+.strip{background:var(--g);color:#0d0d0d;overflow:hidden;white-space:nowrap;padding:1rem 0;animation:heroUp .8s cubic-bezier(.16,1,.3,1) .55s both}
+.strip div{display:inline-flex;gap:3rem;animation:mq 26s linear infinite;font-family:'Unbounded',sans-serif;font-weight:800;font-size:1.1rem}
+.strip span{display:inline-flex;align-items:center;gap:3rem}
+.strip span::after{content:"";width:13px;height:13px;background:#0d0d0d;rotate:45deg}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+section{padding:105px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:2rem;flex-wrap:wrap;margin-bottom:3.5rem}
+.head p{color:var(--mut);max-width:44ch;font-size:1.08rem}
+
+/* Seção Clara (Paper) */
+.light{background:var(--paper);color:var(--ink);--ink2:#ffffff;--line:#d5dacb;--mut:rgba(13,13,13,.74)}
+.light .btn-g{background:var(--ink);color:var(--paper)}
+.light .btn-g:hover{background:var(--g);color:var(--ink)}
+.light .badge{background:rgba(13,13,13,.08);border-color:rgba(13,13,13,.2);color:var(--ink)}
+.light .badge::before{background:var(--ink);box-shadow:none}
+
+/* Grid de Aparelhos (Fire Stick & TV Box) */
+.devices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem}
+.dev-card{background:var(--ink2);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .3s ease,box-shadow .3s ease}
+.dev-card:hover{transform:translateY(-6px);box-shadow:0 24px 50px rgba(13,13,13,.1)}
+.dev-img{position:relative;aspect-ratio:4/3;background:#fff;overflow:hidden;border-bottom:1px solid var(--line)}
+.dev-img img{width:100%;height:100%;object-fit:contain;padding:1rem;transition:transform .5s ease}
+.dev-img.photo img{object-fit:cover;padding:0}
+.dev-card:hover .dev-img img{transform:scale(1.04)}
+.dev-tag{position:absolute;top:1rem;left:1rem;z-index:2;background:var(--g);color:#0d0d0d;font-family:'Unbounded',sans-serif;font-size:.75rem;font-weight:800;padding:.4rem .85rem;border-radius:999px}
+.dev-body{padding:2rem;display:flex;flex-direction:column;flex:1}
+.dev-body h3{font-size:1.5rem;margin-bottom:.6rem}
+.dev-body p{color:var(--mut);margin-bottom:1.3rem}
+.specs{list-style:none;display:grid;gap:.65rem;margin-bottom:1.8rem;padding-top:1.2rem;border-top:1px solid var(--line);font-size:.96rem}
+.specs li{position:relative;padding-left:1.5rem;font-weight:500}
+.specs li::before{content:"";position:absolute;left:0;top:.52em;width:.6rem;height:.6rem;background:var(--ink);rotate:45deg}
+.dev-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-top:1.2rem;border-top:1px solid var(--line)}
+.dev-price small{display:block;font-size:.8rem;color:var(--mut)}
+.dev-price strong{font-family:'Unbounded',sans-serif;font-size:1.3rem;font-weight:800}
+
+/* Galeria de 3 fotos com legenda embaixo (pronta para trocar o src) */
+.blank-slots{margin-top:3.5rem;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem}
+.blank-slot{display:flex;flex-direction:column}
+.blank-slot .ph{aspect-ratio:4/3;border-radius:var(--r);overflow:hidden;background:#0d0d0d;border:1px solid var(--line);border-bottom:4px solid var(--g)}
+.blank-slot img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.blank-slot:hover img{transform:scale(1.04)}
+.blank-slot figcaption{display:grid;gap:.15rem;padding:.9rem .2rem 0;font-size:.92rem;color:var(--mut)}
+.blank-slot figcaption b{position:relative;padding-left:1.3rem;font-size:1rem;color:var(--ink)}
+.blank-slot figcaption b::before{content:"";position:absolute;left:.1rem;top:.5em;width:.6rem;height:.6rem;background:var(--ink);rotate:45deg}
+
+/* Planos & Canais R$ 30 */
+.plans-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6rem;align-items:stretch}
+.plan{background:var(--ink2);border:1px solid var(--line);border-radius:var(--r);padding:2.2rem;display:flex;flex-direction:column;position:relative;transition:transform .3s ease}
+.plan:hover{transform:translateY(-5px)}
+.plan.featured{border:2px solid var(--g);box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.ribbon{position:absolute;top:-14px;right:1.5rem;background:var(--g);color:#0d0d0d;font-family:'Unbounded',sans-serif;font-size:.72rem;font-weight:800;padding:.35rem .9rem;border-radius:999px;text-transform:uppercase}
+.plan h3{font-size:1.35rem;margin-bottom:.4rem}
+.mut-p{color:var(--mut);font-size:.95rem;margin-bottom:1.4rem}
+.p-val{margin-bottom:1.6rem;padding-bottom:1.4rem;border-bottom:1px solid var(--line)}
+.p-val strong{font-family:'Unbounded',sans-serif;font-size:2.4rem;font-weight:900;line-height:1;color:var(--g)}
+.p-val span{font-size:.95rem;font-weight:600;opacity:.85}
+.p-list{list-style:none;display:grid;gap:.8rem;margin-bottom:2rem;font-size:.96rem}
+.p-list li{position:relative;padding-left:1.5rem}
+.p-list li::before{content:"";position:absolute;left:0;top:.52em;width:.6rem;height:.6rem;background:var(--g);rotate:45deg}
+.plan .btn{margin-top:auto;width:100%}
+
+/* Categorias de Canais (Pills) */
+.cat-wrap{margin-top:4rem;padding-top:3rem;border-top:1px solid var(--line)}
+.cat-wrap h3{font-size:1.3rem;margin-bottom:1.2rem}
+.chips{display:flex;flex-wrap:wrap;gap:.65rem;list-style:none}
+.chips li{padding:.6rem 1.15rem;border-radius:999px;background:var(--ink2);border:1px solid var(--line);font-weight:600;font-size:.92rem}
+.chips li:first-child{background:var(--g);border-color:var(--g);color:#0d0d0d}
+
+/* Como Funciona (3 Passos) */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;counter-reset:s}
+.steps div{background:var(--ink2);border:1px solid var(--line);border-radius:var(--r);padding:2.2rem;counter-increment:s;transition:border-color .3s,transform .3s}
+.steps div:hover{border-color:var(--g);transform:translateY(-4px)}
+.steps div::before{content:counter(s);display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:var(--g);color:#0d0d0d;font-family:'Unbounded',sans-serif;font-weight:800;margin-bottom:1.3rem}
+.steps h3{font-size:1.25rem;margin-bottom:.5rem;color:var(--ink)}
+.steps p{color:var(--mut)}
+
+/* Contato & Pedido Rápido */
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4rem;align-items:start}
+.facts{display:grid;gap:.8rem;margin:1.8rem 0 2rem}
+.facts li{list-style:none;padding:.95rem 1.2rem;border-left:4px solid var(--g);background:var(--ink2);font-weight:500}
+form{display:grid;gap:1rem;background:var(--ink2);padding:2rem;border-radius:var(--r);border:1px solid var(--line)}
+input,select,textarea{width:100%;padding:1.05rem 1.25rem;border-radius:14px;border:1px solid var(--line);background:var(--ink);color:#fff;font:inherit;transition:border-color .25s}
+input:focus,select:focus,textarea:focus{border-color:var(--g);outline:none}
+textarea{min-height:110px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+
+/* Footer */
+footer{border-top:1px solid var(--line);padding:70px 0 30px;background:#0d0d0d}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2.5rem;margin-bottom:3rem}
+footer h4{font-family:'Unbounded',sans-serif;font-size:.9rem;margin-bottom:1rem}
+footer li{list-style:none;margin-bottom:.55rem;color:var(--mut)}
+footer li a:hover{color:var(--g)}
+footer p{color:var(--mut);margin-top:1rem;max-width:34ch}
+.cp{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding-top:1.5rem;border-top:1px solid var(--line);color:rgba(244,246,239,.62);font-size:.88rem}
+.cp a:hover{color:var(--g)}
+
+/* Botão WhatsApp Flutuante */
+.wa{position:fixed;right:22px;bottom:22px;z-index:60;width:60px;height:60px;border-radius:50%;background:var(--g);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.6);transition:transform .2s;animation:waPop .6s cubic-bezier(.34,1.56,.64,1) .8s both}
+@keyframes waPop{from{opacity:0;transform:scale(0)}to{opacity:1;transform:scale(1)}}
+.wa:hover{transform:scale(1.08)}
+
+/* Responsividade */
+@media(max-width:960px){
+  .plans-grid{grid-template-columns:minmax(0,1fr);max-width:480px;margin:0 auto}
+  .hero .wrap,.contact{grid-template-columns:minmax(0,1fr);gap:2.8rem}
+}
+@media(max-width:900px){
+  #tg{display:block}
+  nav{position:fixed;top:76px;left:0;right:0;flex-direction:column;align-items:flex-start;gap:1.2rem;padding:1.8rem 4%;background:#0d0d0d;border-bottom:3px solid var(--g);translate:0 -130%;transition:translate .35s}
+  nav.on{translate:0 0}
+  .devices,.steps,.blank-slots{grid-template-columns:minmax(0,1fr)}
+  section{padding:80px 0}
+  .hero{padding-top:108px}
+}
+@media(max-width:560px){
+  .row{grid-template-columns:minmax(0,1fr)}
+  .cta .btn{width:100%}
+  .price-pill{left:10px;bottom:12px;padding:.8rem 1.1rem}
+  .price-pill strong{font-size:1.35rem}
+}
+
+/* Scroll Reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .75s cubic-bezier(.16,1,.3,1),transform .75s cubic-bezier(.16,1,.3,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:translateY(0)}
+@media(prefers-reduced-motion:reduce){
+  header,.ring,.strip div,.hero .badge,.hero h1,.hero p,.hero .cta,.hero-poster,.wa{animation:none!important}
+  html{scroll-behavior:auto}
+  .rv,.rv.in{opacity:1;transform:none;transition:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a href="index.html" class="logo" aria-label="GRUFIX - início">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M97 62a37 37 0 1 1-12-34" fill="none" stroke="#92f52b" stroke-width="13" stroke-linecap="round"/><path d="M62 44l15 18-15 18-15-18z" fill="#fff"/></svg>
+      <b>GRU<i>FIX</i></b>
+    </a>
+    <button id="tg" aria-label="Abrir menu" aria-expanded="false">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <nav id="menu">
+      <a href="index.html">Início</a>
+      <a href="canais.html" style="color:var(--g);font-weight:700">Canais</a>
+      <a href="servicos.html">Softwares</a>
+      <a href="#pedido" class="btn btn-g">Chamar técnico</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><path d="M97 62a37 37 0 1 1-12-34" fill="none" stroke="#92f52b" stroke-width="9" stroke-linecap="round"/></svg>
+    <div class="wrap">
+      <div>
+        <span class="badge">Canais Licenciados &bull; Instalação Rápida</span>
+        <h1>Fire Stick, TV Box e <span>+1.000 canais</span> na sua TV.</h1>
+        <p>Aparelhos prontos para usar ou ativação no seu dispositivo atual. Esportes ao vivo, filmes, séries e canais abertos por <strong>R$ 30/mês</strong>.</p>
+        <div class="cta">
+          <a href="#planos" class="btn btn-g">Assinar por R$ 30/mês</a>
+          <a href="#aparelhos" class="btn btn-o">Ver Fire Stick e TV Box</a>
+        </div>
+      </div>
+
+      <!-- Imagem oficial enviada pelo cliente -->
+      <div class="hero-poster">
+        <img src="./upload/canaisgrufix.jpeg" alt="Venda de canais GRUFIX - Mais de 1.000 canais para assistir com a família" onerror="this.src='https://placehold.co/600x800/181818/92f52b?text=GRUFIX+Canais'">
+        <div class="price-pill">
+          <small>Plano Mensal</small>
+          <strong>R$ 30</strong><span>/mês</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAIXA VERDE -->
+  <div class="strip" aria-hidden="true">
+    <div>
+      <span>Fire TV Stick</span><span>TV Box 4K</span><span>Canais Licenciados</span><span>R$ 30 Mensal</span><span>+1.000 Canais</span><span>Sem Fidelidade</span><span>Guarulhos, Zona Norte e Zona Leste</span>
+      <span>Fire TV Stick</span><span>TV Box 4K</span><span>Canais Licenciados</span><span>R$ 30 Mensal</span><span>+1.000 Canais</span><span>Sem Fidelidade</span><span>Guarulhos, Zona Norte e Zona Leste</span>
+    </div>
+  </div>
+
+  <!-- APARELHOS: FIRE STICK E TV BOX -->
+  <section id="aparelhos" class="light">
+    <div class="wrap">
+      <div class="head">
+        <h2>Aparelhos prontos para assistir</h2>
+        <p>Entregamos configurado e testado na sua TV. É só ligar na tomada e apertar o play.</p>
+      </div>
+
+      <div class="devices">
+        <!-- Card 1: Fire TV Stick -->
+        <article class="dev-card">
+          <div class="dev-img">
+            <span class="dev-tag">Mais Vendido</span>
+            <img src="./upload/firestick.webp" alt="Amazon Fire TV Stick Lite com controle remoto e caixa original" loading="lazy" onerror="this.src='https://placehold.co/800x600/ffffff/0d0d0d?text=Fire+TV+Stick'">
+          </div>
+          <div class="dev-body">
+            <h3>Amazon Fire TV Stick</h3>
+            <p>Dispositivo original, rápido e discreto atrás da TV, com controle remoto por voz Alexa.</p>
+            <ul class="specs">
+              <li>Controle com comando de voz e atalhos rápidos</li>
+              <li>Wi-Fi estável sem travamentos</li>
+              <li>Vai configurado com todos os canais liberados</li>
+              <li>Garantia e suporte direto GRUFIX</li>
+            </ul>
+            <div class="dev-foot">
+              <div class="dev-price">
+                <small>Aparelho + Configuração + 1º Mês</small>
+                <strong>Consulte o valor</strong>
+              </div>
+              <button type="button" class="btn btn-g select-offer" data-item="Kit Fire TV Stick Pronto + 1º Mês Incluso">Pedir Fire Stick</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2: TV Box -->
+        <article class="dev-card">
+          <div class="dev-img photo">
+            <span class="dev-tag">Pronta Entrega</span>
+            <img src="./upload/tvbox.jpeg" alt="TV Box 4K MXQ Pro com controle remoto e caixas" loading="lazy" onerror="this.src='https://placehold.co/800x600/181818/92f52b?text=TV+Box+4K'">
+          </div>
+          <div class="dev-body">
+            <h3>TV Box 4K</h3>
+            <p>Transforma qualquer TV (com entrada HDMI ou cabo AV) em Smart TV completa.</p>
+            <ul class="specs">
+              <li>Entrada para cabo de rede (RJ45) e Wi-Fi</li>
+              <li>Entradas USB para acessórios e pen drive</li>
+              <li>Sistema limpo e configurado na bancada GRUFIX</li>
+              <li>Fácil de usar para toda a família</li>
+            </ul>
+            <div class="dev-foot">
+              <div class="dev-price">
+                <small>Aparelho + Configuração + 1º Mês</small>
+                <strong>Consulte o valor</strong>
+              </div>
+              <button type="button" class="btn btn-g select-offer" data-item="Kit TV Box 4K Pronto + 1º Mês Incluso">Pedir TV Box</button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- 3 ESPAÇOS PRONTOS PARA VOCÊ COLOCAR SUAS FOTOS E TÍTULOS -->
+      <div class="blank-slots">
+        <figure class="blank-slot">
+          <div class="ph">
+            <img src="./upload/salafirestick.jpg" alt="Foto da TV funcionando na sala" loading="lazy" onerror="this.src='https://placehold.co/800x600/181818/92f52b?text=Foto+01'">
+          </div>
+          <figcaption>
+            <b>TV funcionando na sala</b>
+            Sinal estável e imagem limpa pronta para assistir.
+          </figcaption>
+        </figure>
+
+        <figure class="blank-slot">
+          <div class="ph">
+            <img src="./upload/unitv.jpeg" alt="Grade de canais esportivos e filmes" loading="lazy" onerror="this.src='https://placehold.co/800x600/181818/92f52b?text=Foto+02'">
+          </div>
+          <figcaption>
+            <b>Esportes e filmes ao vivo</b>
+            Grade completa organizada por categorias.
+          </figcaption>
+        </figure>
+
+        <figure class="blank-slot">
+          <div class="ph">
+            <img src="./upload/localizacao_unitv.jpeg" alt="Instalação na casa do cliente" loading="lazy" onerror="this.src='https://placehold.co/800x600/181818/92f52b?text=Foto+03'">
+          </div>
+          <figcaption>
+            <b>Instalação no local</b>
+            Configuramos tudo na sua TV e testamos na hora.
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLANOS DE R$ 30 E COMBOS -->
+  <section id="planos">
+    <div class="wrap">
+      <div class="head">
+        <h2>Planos diretos, sem fidelidade</h2>
+        <p>Canais licenciados com sinal estável e suporte pelo WhatsApp.</p>
+      </div>
+
+      <div class="plans-grid">
+        <!-- Plano 1: Assinatura R$ 30 -->
+        <div class="plan featured">
+          <span class="ribbon">Mais Escolhido</span>
+          <h3>Assinatura Mensal</h3>
+          <p class="mut-p">Para quem já tem Fire Stick, TV Box ou Smart TV compatível.</p>
+          <div class="p-val">
+            <strong>R$ 30</strong><span> /mês</span>
+          </div>
+          <ul class="p-list">
+            <li>Mais de 1.000 canais licenciados</li>
+            <li>Esportes ao vivo, filmes, séries e infantil</li>
+            <li>Sinal estável sem quedas em dias de jogo</li>
+            <li>Ativação rápida em poucos minutos</li>
+            <li>Sem multa e sem fidelidade</li>
+          </ul>
+          <button type="button" class="btn btn-g select-offer" data-item="Assinatura Mensal Canais (R$ 30/mês)">Assinar por R$ 30</button>
+        </div>
+
+        <!-- Plano 2: Kit TV Box + 1º Mês -->
+        <div class="plan">
+          <h3>Kit TV Box Pronto</h3>
+          <p class="mut-p">Aparelho TV Box configurado + 30 dias de canais inclusos.</p>
+          <div class="p-val">
+            <strong>Aparelho + 1º Mês</strong>
+          </div>
+          <ul class="p-list">
+            <li>TV Box 4K testada e pronta para uso</li>
+            <li>1º mês de canais incluso (depois R$ 30/mês)</li>
+            <li>Entrega rápida em Guarulhos e SP</li>
+            <li>Suporte técnico direto GRUFIX</li>
+          </ul>
+          <button type="button" class="btn btn-g select-offer" data-item="Kit TV Box 4K Pronto + 1º Mês Incluso">Pedir Kit TV Box</button>
+        </div>
+
+        <!-- Plano 3: Kit Fire Stick + 1º Mês -->
+        <div class="plan">
+          <h3>Kit Fire Stick Pronto</h3>
+          <p class="mut-p">Amazon Fire TV Stick configurado + 30 dias de canais inclusos.</p>
+          <div class="p-val">
+            <strong>Aparelho + 1º Mês</strong>
+          </div>
+          <ul class="p-list">
+            <li>Fire TV Stick original com controle por voz</li>
+            <li>1º mês de canais incluso (depois R$ 30/mês)</li>
+            <li>Instalação presencial disponível</li>
+            <li>Garantia e suporte direto GRUFIX</li>
+          </ul>
+          <button type="button" class="btn btn-g select-offer" data-item="Kit Fire TV Stick Pronto + 1º Mês Incluso">Pedir Kit Fire Stick</button>
+        </div>
+      </div>
+
+      <!-- Categorias inclusas -->
+      <div class="cat-wrap">
+        <h3>O que está incluso na grade:</h3>
+        <ul class="chips">
+          <li>Futebol &amp; Esportes ao Vivo</li>
+          <li>Filmes &amp; Lançamentos</li>
+          <li>Séries Completas</li>
+          <li>Canais Abertos HD</li>
+          <li>Notícias 24h</li>
+          <li>Desenhos &amp; Infantil</li>
+          <li>Documentários</li>
+          <li>Variedades</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMO FUNCIONA -->
+  <section class="light" id="como-funciona">
+    <div class="wrap">
+      <div class="head">
+        <h2>Três passos para assistir</h2>
+        <p>Rápido, simples e sem enrolação.</p>
+      </div>
+      <div class="steps">
+        <div>
+          <h3>Você escolhe</h3>
+          <p>Diga no WhatsApp se quer apenas o plano de R$ 30 ou o aparelho Fire Stick / TV Box pronto.</p>
+        </div>
+        <div>
+          <h3>A gente configura</h3>
+          <p>Liberamos seu acesso na hora ou levamos o aparelho já instalado até você.</p>
+        </div>
+        <div>
+          <h3>É só dar o play</h3>
+          <p>Assista na sua TV com sinal estável e suporte direto com a nossa equipe.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO / PEDIDO RÁPIDO -->
+  <section id="pedido">
+    <div class="wrap contact">
+      <div>
+        <span class="badge">Atendimento Imediato</span>
+        <h2>Peça seu aparelho ou ative os canais</h2>
+        <p style="color:var(--mut);margin-top:1.1rem;max-width:44ch">Preencha ao lado e fale direto no WhatsApp da GRUFIX.</p>
+        <ul class="facts">
+          <li>Assinatura mensal de canais: <strong>R$ 30,00</strong></li>
+          <li>Fire TV Stick e TV Box à pronta entrega</li>
+          <li>Atendimento em Guarulhos, Zona Norte e Zona Leste</li>
+        </ul>
+      </div>
+
+      <form id="f">
+        <input type="text" name="name" required placeholder="Seu nome" aria-label="Seu nome">
+        <div class="row">
+          <input type="tel" id="phone" name="phone" required placeholder="WhatsApp" aria-label="WhatsApp">
+          <select id="produto" name="produto" aria-label="O que você procura">
+            <option value="Assinatura Mensal Canais (R$ 30/mês)">Canais Mensal (R$ 30/mês)</option>
+            <option value="Kit Fire TV Stick Pronto + 1º Mês Incluso">Fire TV Stick + Canais</option>
+            <option value="Kit TV Box 4K Pronto + 1º Mês Incluso">TV Box 4K + Canais</option>
+            <option value="Dúvida / Mais informações">Tirar dúvida</option>
+          </select>
+        </div>
+        <textarea name="message" placeholder="Qual o modelo da sua TV ou aparelho atual? (Opcional)" aria-label="Mensagem"></textarea>
+        <button type="submit" class="btn btn-g">Chamar no WhatsApp</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fg">
+      <div>
+        <a href="index.html" class="logo">
+          <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M97 62a37 37 0 1 1-12-34" fill="none" stroke="#92f52b" stroke-width="13" stroke-linecap="round"/><path d="M62 44l15 18-15 18-15-18z" fill="#fff"/></svg>
+          <b>GRU<i>FIX</i></b>
+        </a>
+        <p>Assistência técnica focada em conveniência e performance. Levamos a solução até você.</p>
+      </div>
+      <div>
+        <h4>Navegação</h4>
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="canais.html">Canais</a></li>
+          <li><a href="servicos.html">Softwares</a></li>
+          <li><a href="#pedido">Agendamento</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>TV &amp; Streaming</h4>
+        <ul>
+          <li><a href="#aparelhos">Fire TV Stick</a></li>
+          <li><a href="#aparelhos">TV Box 4K</a></li>
+          <li><a href="#planos">Canais R$ 30/mês</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contato</h4>
+        <ul>
+          <li>Guarulhos, Zona Norte e Zona Leste. Atendimento na sua casa ou empresa</li>
+          <li><a href="https://wa.me/5511980960531" target="_blank" rel="noopener">(11) 98096-0531</a></li>
+          <li>suporte@grufix.com.br</li>
+        </ul>
+      </div>
+    </div>
+    <div class="cp">
+      <span>&copy; 2026 GRUFIX. Todos os direitos reservados.</span>
+      <span>Desenvolvido por <a href="https://www.kodeo.site/" target="_blank" rel="noopener"><b>KODEO</b></a></span>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/5511980960531?text=Ol%C3%A1%20GRUFIX!%20Tenho%20interesse%20no%20Fire%20Stick%20%2F%20TV%20Box%20e%20nos%20canais%20de%20R%24%2030." target="_blank" rel="noopener" class="wa" aria-label="Chamar no WhatsApp">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0d0d0d" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg>
+</a>
+
+<script>
+// Menu mobile
+const tg = document.getElementById('tg'), menu = document.getElementById('menu');
+const toggle = () => {
+  const on = menu.classList.toggle('on');
+  tg.setAttribute('aria-expanded', on);
+};
+tg.addEventListener('click', toggle);
+menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.contains('on') && toggle()));
+
+// Máscara de telefone
+document.getElementById('phone').addEventListener('input', e => {
+  let v = e.target.value.replace(/\D/g, '').slice(0, 11);
+  if (v.length > 2) v = `(${v.slice(0, 2)}) ${v.slice(2)}`;
+  if (v.length > 10) v = `${v.slice(0, 10)}-${v.slice(10)}`;
+  e.target.value = v;
+});
+
+// Botões dos cards preenchem automaticamente o formulário de pedido
+document.querySelectorAll('.select-offer').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.getAttribute('data-item');
+    const select = document.getElementById('produto');
+    for (let opt of select.options) {
+      if (opt.value === item) {
+        select.value = item;
+        break;
+      }
+    }
+    document.getElementById('pedido').scrollIntoView({ behavior: 'smooth' });
+    setTimeout(() => document.querySelector('#f input[name="name"]').focus(), 500);
+  });
+});
+
+// Envio do formulário para o WhatsApp
+const f = document.getElementById('f');
+f.addEventListener('submit', e => {
+  e.preventDefault();
+  const b = f.querySelector('button');
+  const d = new FormData(f);
+  b.textContent = 'Abrindo WhatsApp...';
+  const extra = d.get('message') ? ` Obs: ${d.get('message')}` : '';
+  const msg = `Olá GRUFIX! Me chamo ${d.get('name')} (${d.get('phone')}). Tenho interesse em: *${d.get('produto')}*.${extra}`;
+  setTimeout(() => {
+    window.open(`https://wa.me/5511980960531?text=${encodeURIComponent(msg)}`, '_blank');
+    f.reset();
+    b.textContent = 'Chamar no WhatsApp';
+  }, 600);
+});
+
+// Animação suave ao rolar a página
+const rvSel = '.head,.dev-card,.blank-slot,.plan,.steps div,.contact>div,.contact form,.fg>div';
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('in');
+      io.unobserve(e.target);
+    }
+  }), { threshold: .1, rootMargin: '0px 0px -5% 0px' });
+
+  document.querySelectorAll(rvSel).forEach(el => {
+    const i = [...el.parentElement.children].indexOf(el);
+    el.style.setProperty('--d', Math.min(i % 3, 2) * .1 + 's');
+    el.classList.add('rv');
+    io.observe(el);
+  });
+}
+</script>
+</body>
+</html>
